@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 using UnityEngine.UI;
 using TMPro;
 
@@ -87,22 +88,37 @@ public class ChoiceBehaviour : PlayableBehaviour
             var button = buttonObj.GetComponent<Button>();
             if (button != null)
             {
-                var targetTime = choice.targetTime; // 闭包捕获
-                button.onClick.AddListener(() => OnChoiceSelected(targetTime));
+                var groupName = choice.targetGroupName; // 闭包捕获
+                button.onClick.AddListener(() => OnChoiceSelected(groupName));
             }
         }
     }
 
     // 选项被选中时的回调
-    private void OnChoiceSelected(double targetTime)
+    private void OnChoiceSelected(string targetGroupName)
     {
         choiceMade = true;
         CleanupButtons();
-
-        if (director != null)
+    
+        if (director == null) return;
+    
+        TimelineAsset timelineAsset = director.playableAsset as TimelineAsset;
+        if (timelineAsset == null) return;
+    
+        // 遍历所有根轨道，将所有 GroupTrack 失活，仅激活目标分组
+        foreach (var rootTrack in timelineAsset.GetRootTracks())
         {
-            director.time = targetTime;
+            if (rootTrack is GroupTrack groupTrack)
+            {
+                groupTrack.muted = (groupTrack.name != targetGroupName);
+            }
         }
+    
+        // 重建图表使 muted 更改生效
+        double currentTime = director.time;
+        director.RebuildGraph();
+        director.time = currentTime;
+        director.Play();
     }
 
     // 清理生成的按钮

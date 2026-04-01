@@ -2,13 +2,13 @@
 using System;
 using UnityEngine;
 
-// 选项数据：存储单个选项的文字和跳转时间
+// 选项数据：存储单个选项的文字和目标分组名称
 [Serializable]
 public class ChoiceOption
 {
     [Tooltip("选项显示文字")]
     public string choiceText = "";
 
-    [Tooltip("选择后跳转的Timeline时间点（秒）")]
-    public double targetTime = 0;
+    [Tooltip("选择后激活的目标分组名称")]
+    public string targetGroupName = "";
 }
