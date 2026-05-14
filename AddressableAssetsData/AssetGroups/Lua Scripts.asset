@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Lua Scripts
+  m_EditorClassIdentifier: 
+  m_GroupName: Lua Scripts
+  m_Data:
+    m_SerializedData: []
+  m_GUID: d1588b89310e62140bf2b5195eb4ea29
+  m_SerializeEntries:
+  - m_GUID: 31069b9b791665d48926dde9d2aa6576
+    m_Address: Test.lua
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 437a7f1d938f789449d506dcfaf054e0
+    m_Address: InteractionTest.lua
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3e9fac499ce6aa34083f1286109a7a79, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 211d704a22756c848aa4893655e469a3, type: 2}
+    - {fileID: 11400000, guid: 58121b74a3d35c9489357c25c40c0072, type: 2}

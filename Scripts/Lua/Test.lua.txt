@@ -1,0 +1,15 @@
+function OnStart()
+    print("OnStart")
+end
+
+function OnUpdate()
+    print("OnUpdate")
+end
+
+function OnEnd()
+    print("OnEnd")
+end
+
+function OnDestroy()
+    print("OnDestroy")
+end
